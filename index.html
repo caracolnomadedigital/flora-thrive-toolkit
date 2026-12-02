@@ -1229,7 +1229,59 @@ footer a { color: rgba(240,237,230,0.5); }
   <p><a href="https://flora-thrive.com">flora-thrive.com</a></p>
   <p style="margin-top:1rem;">For educational purposes only. Not medical advice. Consult your healthcare provider before starting any new supplement or making significant changes to your health routine. Individual results may vary.</p>
   <p style="margin-top:0.75rem;">© Flora & Thrive · Natural Wisdom Series</p>
+  <p class="ft-legal" style="margin-top:0.75rem;"><a href="https://flora-thrive.com/privacy.html">Privacy Policy</a> · <a href="https://flora-thrive.com/terms.html">Terms of Use</a> · <a href="https://flora-thrive.com/disclaimer.html">Medical Disclaimer</a> · <a href="https://flora-thrive.com/refunds.html">Refund Policy</a> · <button type="button" class="ft-cookie-link" onclick="window.ftCookieSettings&&ftCookieSettings()">Cookie settings</button></p>
 </footer>
+
+<!-- ── Cookie consent + Meta Pixel (Flora & Thrive) ── -->
+<div id="ft-consent" hidden role="dialog" aria-live="polite" aria-label="Cookie choices">
+  <p>We use cookies from Meta to measure our ads. They only load if you accept. <a href="https://flora-thrive.com/privacy.html#cookies">Learn more</a></p>
+  <div class="ft-consent-btns">
+    <button type="button" id="ft-decline">Decline</button>
+    <button type="button" id="ft-accept">Accept</button>
+  </div>
+</div>
+<style>
+#ft-consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #162414; border-top: 1px solid #253C22;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center; font-family: 'Inter', system-ui, sans-serif; }
+#ft-consent[hidden] { display: none !important; }
+#ft-consent p { color: #A8B8A4; font-size: 14px; line-height: 1.5; max-width: 560px; margin: 0; }
+#ft-consent a { color: #C8920C; }
+.ft-consent-btns { display: flex; gap: 10px; }
+.ft-consent-btns button { font: inherit; font-size: 14px; font-weight: 500; border-radius: 999px; padding: 9px 20px; cursor: pointer; }
+#ft-decline { background: transparent; color: #EDE8DC; border: 1px solid #5A7055; }
+#ft-accept { background: #C8920C; color: #0F1A0E; border: 1px solid #C8920C; }
+.ft-cookie-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+</style>
+<script>
+(function () {
+  var PIXEL_ID = '27067360656224760', KEY = 'ft_consent';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  // UK / Europe visitors need opt-in consent; everyone else gets the notice in the Privacy Policy.
+  var needsConsent = /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz);
+  var loaded = false;
+  function loadPixel() {
+    if (loaded) return; loaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  }
+  var box = document.getElementById('ft-consent');
+  function show() { box.hidden = false; }
+  document.getElementById('ft-accept').onclick = function () { set('yes'); box.hidden = true; loadPixel(); };
+  document.getElementById('ft-decline').onclick = function () { set('no'); box.hidden = true; if (loaded) location.reload(); };
+  window.ftCookieSettings = show;
+  var c = get();
+  if (c === 'yes' || (!needsConsent && c !== 'no')) loadPixel();
+  else if (c === null && needsConsent) show();
+  // Track checkout intent on any Gumroad button
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="gumroad.com"], a[href*="shop.flora-thrive.com"]');
+    if (a && window.fbq) fbq('track', 'InitiateCheckout');
+  });
+})();
+</script>
 
 </body>
 </html>
